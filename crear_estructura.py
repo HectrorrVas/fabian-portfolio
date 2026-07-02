@@ -1,23 +1,28 @@
 from pathlib import Path
-
-# ==========================================
-# Proyecto: Portfolio Profesional
-# ==========================================
+import shutil
 
 BASE_DIR = Path(".")
 
-# Directorios
+# -------------------------
+# Carpetas
+# -------------------------
+
 directories = [
+
     "app",
+
+    "app/core",
+    "app/routers",
 
     "app/templates",
     "app/templates/components",
 
     "app/static",
-
     "app/static/css",
     "app/static/js",
     "app/static/img",
+    "app/static/videos",
+    "app/static/icons",
 
     "app/static/img/hero",
     "app/static/img/footballia",
@@ -26,22 +31,32 @@ directories = [
     "app/static/img/petroglifos",
 
     "app/data",
+
+    "docs",
+
+    "tools"
+
 ]
 
+# -------------------------
 # Archivos
+# -------------------------
+
 files = [
 
-    # Python
-    "app/main.py",
-    "app/routes.py",
-    "app/config.py",
     "app/__init__.py",
 
-    # Templates
+    "app/main.py",
+
+    "app/core/__init__.py",
+    "app/core/config.py",
+
+    "app/routers/__init__.py",
+    "app/routers/home.py",
+
     "app/templates/base.html",
     "app/templates/index.html",
 
-    # Componentes
     "app/templates/components/navbar.html",
     "app/templates/components/hero.html",
     "app/templates/components/about.html",
@@ -50,7 +65,6 @@ files = [
     "app/templates/components/contact.html",
     "app/templates/components/footer.html",
 
-    # CSS
     "app/static/css/base.css",
     "app/static/css/navbar.css",
     "app/static/css/hero.css",
@@ -60,28 +74,62 @@ files = [
     "app/static/css/contact.css",
     "app/static/css/footer.css",
 
-    # JavaScript
     "app/static/js/app.js",
     "app/static/js/animations.js",
 
-    # Datos
+    "app/data/profile.json",
     "app/data/projects.json",
 
-    # Raíz
+    "docs/Sprint01.md",
+
+    "tools/git_push.bat",
+
     "requirements.txt",
     "render.yaml",
     "README.md",
     ".gitignore",
+    ".env"
+
 ]
 
-# Crear carpetas
-for directory in directories:
-    path = BASE_DIR / directory
-    path.mkdir(parents=True, exist_ok=True)
+# -------------------------
+# Eliminar archivos viejos
+# -------------------------
 
-# Crear archivos
-for file in files:
+old_files = [
+
+    "app/routes.py",
+    "app/config.py",
+    "comprimir_proyecto.py"
+
+]
+
+for file in old_files:
+
     path = BASE_DIR / file
+
+    if path.exists():
+
+        path.unlink()
+
+        print(f"Eliminado: {file}")
+
+# -------------------------
+# Crear carpetas
+# -------------------------
+
+for directory in directories:
+
+    (BASE_DIR / directory).mkdir(parents=True, exist_ok=True)
+
+# -------------------------
+# Crear archivos
+# -------------------------
+
+for file in files:
+
+    path = BASE_DIR / file
+
     path.touch(exist_ok=True)
 
-print("✅ Estructura del proyecto creada correctamente.")
+print("\nProyecto reorganizado correctamente.")
